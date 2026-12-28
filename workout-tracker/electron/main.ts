@@ -2,13 +2,18 @@ import { app, BrowserWindow, ipcMain, dialog } from 'electron'
 import { join } from 'path'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync, copyFileSync } from 'fs'
 
-type Exercise = { n: string; d: string }
+type ExerciseType = 'beban' | 'berat-badan' | 'durasi'
+type ExerciseCategory = 'calisthenic' | 'gym'
+type Exercise = { n: string; d: string; id: string; jenis: ExerciseType; kategori: ExerciseCategory }
+type SetEntry = { beban?: number; repetisi?: number; durasi?: number; selesai: boolean }
+type ExerciseLog = { nama: string; jenis: ExerciseType; kategori?: ExerciseCategory; set: SetEntry[] }
 type WorkoutState = {
-  version: 1
+  version: 2
   schedule: Record<string, Exercise[]>
   done: Record<string, boolean>
   notes: Record<string, string>
   labels?: Record<string, string>
+  logs?: Record<string, Record<string, ExerciseLog>>
 }
 
 function getDataDir(): string {
@@ -149,16 +154,8 @@ app.whenReady().then(() => {
     const raw = readFileSync(res.filePaths[0], 'utf-8')
     const parsed = JSON.parse(raw)
     if (!isValidState(parsed)) throw new Error('Invalid backup')
-    // normalize minimal
-    const state: WorkoutState = {
-      version: 1,
-      schedule: parsed.schedule as any,
-      done: parsed.done as any,
-      notes: (parsed.notes && typeof parsed.notes === 'object') ? parsed.notes as any : {},
-      labels: (parsed.labels && typeof parsed.labels === 'object') ? parsed.labels as any : {}
-    }
-    saveState(state)
-    return state
+    // lewatkan mentah; renderer normalizeState (v1/v2) + simpan hasil migrasi
+    return parsed
   })
 
   createWindow()

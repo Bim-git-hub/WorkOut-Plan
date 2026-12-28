@@ -443,3 +443,62 @@ html[data-motion="off"]::view-transition-old(root),html[data-motion="off"]::view
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 .mast-visual .mv-dot{animation:mvPulse 2.4s ease-in-out infinite}@keyframes mvPulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ---- Catatan set & progres (v1.3) ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ex .sets{margin:6px 0 4px 30px;display:flex;flex-direction:column;gap:4px}
+.setrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.set-no{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:18px}
+.set-in{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--fg);width:78px}
+.set-in.set-n{width:64px}
+.set-in:focus{outline:2px solid var(--accent);outline-offset:1px}
+.set-done{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);cursor:pointer}
+.set-del{margin-left:auto}
+.pb-tag{display:none;font-size:10px;font-weight:700;color:var(--on-accent);background:var(--accent);padding:1px 6px;border-radius:999px}
+.setrow.is-pb .pb-tag{display:inline-block}
+.set-add{margin-top:2px;align-self:flex-start;font-size:12px}
+.last-time{margin:4px 0 0 30px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+.erow .eselect{max-width:120px}
+.prog-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.prog-controls .field-label{margin:0}
+.prog-controls .field-input{max-width:220px}
+.prog-type{font-size:12px;color:var(--muted);margin-left:auto}
+.prog-chart{width:100%;height:auto;display:block;margin:8px 0 12px;overflow:visible}
+.prog-chart text{fill:var(--muted)}
+.prog-data{margin-top:8px;font-size:12px}
+.prog-data summary{cursor:pointer;color:var(--muted)}
+.prog-table{border-collapse:collapse;margin-top:8px;width:100%;font-size:12px}
+.prog-table th,.prog-table td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--rule)}
+.prog-table td:last-child{font-family:var(--mono)}
+.dim{color:var(--muted)}
+.prog-summary{display:flex;gap:18px;flex-wrap:wrap}
+.prog-summary>div{display:flex;flex-direction:column;gap:2px;min-width:120px}
+.prog-summary .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.prog-summary .v{font-size:18px;font-weight:700}
+.prog-summary .d{font-size:11px;color:var(--muted)}
+
+/* ---- v1.3.1 layout polish + kategori ---- */
+.modal{width:min(680px,100%);padding:24px 26px 28px}
+.ex li{display:block}
+.ex-head{display:flex;align-items:baseline;gap:10px}
+.ex .sets{margin:8px 0 6px 30px}
+@media (max-width:480px){.ex .sets{margin-left:0}.ex .no{width:18px}}
+.erow{display:block;margin-bottom:14px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--tint)}
+.erow-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.erow-line:last-child{margin-bottom:0}
+.erow .einput{flex:1 1 140px;min-width:0}
+.erow-opts .einput{flex:1 1 140px}
+.erow-opts .eselect{max-width:none}
+.erow .x{flex:none;margin-left:auto}
+.eselect{max-width:170px;cursor:pointer;background-color:var(--paper);padding:7px 6px}
+.field-input{font:15px var(--sans);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;color:var(--fg)}
+.field-label{display:block;font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.setrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0}
+.set-no{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:20px}
+.set-in{height:34px;width:86px;box-sizing:border-box;padding:4px 8px;font-size:13px}
+.set-in.set-w{width:80px}
+.set-in.set-n{width:72px}
+.set-done{font-size:11px;padding:2px 4px}
+.pb-tag{margin-left:2px}
+.last-time{margin:4px 0 0 30px}
+.set-add{margin-top:6px}

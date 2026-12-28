@@ -1,5 +1,5 @@
 ﻿import { defaultState, normalizeState, type WorkoutState } from './types';
-import { readLegacyLocalStorage } from './migrate';
+import { readLegacyLocalStorage, needsMigration } from './migrate';
 
 export interface StorageApi {
   load: () => Promise<WorkoutState | null>;
@@ -22,7 +22,14 @@ export async function loadState(): Promise<WorkoutState> {
   const api = getApi();
   if (api) {
     const stored = await api.load();
-    if (stored) return normalizeState(stored);
+    if (stored) {
+      const norm = normalizeState(stored);
+      // migrasi v1 -> v2 + id/jenis/logs: simpan sekali supaya id stabil
+      if (needsMigration(stored)) {
+        try { await api.save(norm); } catch {}
+      }
+      return norm;
+    }
     // migrate once from localStorage if present
     const legacy = readLegacyLocalStorage(window.localStorage);
     if (legacy) {

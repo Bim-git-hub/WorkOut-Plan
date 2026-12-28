@@ -1,4 +1,7 @@
 ﻿import './styles.css'
+import './themes/blueprint.css'
+import './themes/ledger.css'
+import './themes/arena.css'
 import { fmt } from './lib/dates'
 import { loadState, saveState, exportBackup, importBackup } from './lib/storage'
 import { normalizeState, defaultState, type WorkoutState } from './lib/types'
@@ -8,8 +11,9 @@ import { renderStats } from './modules/stats'
 import { renderDashboard } from './modules/dashboard'
 import { renderSchedule } from './modules/schedule'
 import { renderHistory } from './modules/history'
+import { renderProgress } from './modules/progress'
 
-type ViewName = 'dashboard' | 'calendar' | 'schedule' | 'history' | 'settings'
+type ViewName = 'dashboard' | 'calendar' | 'schedule' | 'history' | 'progress' | 'settings'
 
 let state: WorkoutState = defaultState()
 let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
@@ -21,25 +25,50 @@ let currentView: ViewName = 'dashboard'
 let modalTrigger: HTMLElement | null = null
 let noteEnter = false
 
-type Theme = 'paper' | 'ink'
+type Theme = 'paper' | 'ink' | 'blueprint' | 'ledger' | 'arena'
 const THEME_KEY = 'workout-log-theme'
 const MOTION_KEY = 'workout-log-motion'
+
+const THEMES: { id: Theme; label: string; desc: string }[] = [
+  { id: 'paper', label: 'Kertas', desc: 'Tema terang kertas + tinta' },
+  { id: 'ink', label: 'Tinta', desc: 'Tema gelap tinta' },
+  { id: 'blueprint', label: 'Blueprint', desc: 'Skematik biru + oranye' },
+  { id: 'ledger', label: 'Ledger', desc: 'Catatan buku hijau, lebih beda' },
+  { id: 'arena', label: 'Arena', desc: 'Modern workout, gelap + aksen' }
+]
 
 function applyTheme(theme: Theme) {
   document.documentElement.setAttribute('data-theme', theme)
   try { localStorage.setItem(THEME_KEY, theme) } catch {}
-  const btn = document.getElementById('themeToggle')
-  if (btn) btn.textContent = theme === 'paper' ? 'Mode Tinta' : 'Mode Kertas'
+  renderThemeList()
 }
 
 function initTheme() {
   let theme: Theme = 'paper'
   try {
     const saved = localStorage.getItem(THEME_KEY) as Theme | null
-    if (saved === 'paper' || saved === 'ink') theme = saved
+    if (saved === 'paper' || saved === 'ink' || saved === 'blueprint' || saved === 'ledger' || saved === 'arena') theme = saved
     else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) theme = 'ink'
   } catch {}
   applyTheme(theme)
+}
+
+function renderThemeList(): void {
+  const list = document.getElementById('themeList')
+  if (!list) return
+  const current = document.documentElement.getAttribute('data-theme')
+  list.innerHTML = THEMES.map((t) => `
+    <button type="button" class="theme-opt" data-theme="${t.id}" aria-pressed="${current === t.id}">
+      <span class="swatch swatch-${t.id}" aria-hidden="true"></span>
+      <span><strong>${t.label}</strong><br><span class="muted">${t.desc}</span></span>
+    </button>`).join('')
+}
+
+function withTransition(fn: () => void): void {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || document.documentElement.getAttribute('data-motion') === 'off'
+  if (!reduced && 'startViewTransition' in document) (document as any).startViewTransition(fn)
+  else fn()
 }
 
 function applyMotion(off: boolean) {
@@ -72,6 +101,7 @@ async function reloadState() {
   state.done = norm.done
   state.notes = norm.notes
   state.labels = norm.labels
+  state.logs = norm.logs
 }
 
 function openDayModal() {
@@ -140,7 +170,7 @@ function updateChrome() {
   if (dm) dm.textContent = `${MONTHS_SHORT[now.getMonth()]} ${now.getFullYear()}`
 }
 
-const VIEW_ORDER: ViewName[] = ['dashboard', 'calendar', 'schedule', 'history', 'settings']
+const VIEW_ORDER: ViewName[] = ['dashboard', 'calendar', 'schedule', 'history', 'progress', 'settings']
 
 function updateTabIndicator(name: ViewName = currentView, instant = false) {
   const tabs = document.querySelector<HTMLElement>('.tabs')
@@ -300,6 +330,7 @@ function renderCurrentView(enter = false) {
   if (currentView === 'calendar') renderCalendarView(enter)
   if (currentView === 'schedule') renderSchedule(state, persist, renderAll, reloadState, { enter })
   if (currentView === 'history') renderHistory(state, { enter })
+  if (currentView === 'progress') renderProgress(state, { enter })
   // settings is static
 }
 
@@ -317,17 +348,23 @@ async function init() {
   initCalendarStatic()
   updateChrome()
 
+  // popup tema: pencet Mode Tinta/tema di atas -> daftar tema tersedia
+  const themeOverlay = document.getElementById('themeOverlay')
+  const closeTheme = (): void => { if (themeOverlay) themeOverlay.hidden = true }
   document.getElementById('themeToggle')?.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme')
-    const next: Theme = current === 'ink' ? 'paper' : 'ink'
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || document.documentElement.getAttribute('data-motion') === 'off'
-    if (!reduced && 'startViewTransition' in document) {
-      (document as any).startViewTransition(() => applyTheme(next))
-    } else {
-      applyTheme(next)
-    }
+    renderThemeList()
+    if (themeOverlay) themeOverlay.hidden = false
   })
+  document.getElementById('themeClose')?.addEventListener('click', closeTheme)
+  themeOverlay?.addEventListener('click', (e) => { if (e.target === themeOverlay) closeTheme() })
+  document.getElementById('themeList')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-theme]')
+    const next = btn?.dataset.theme as Theme | undefined
+    if (!next) return
+    withTransition(() => applyTheme(next))
+    closeTheme()
+  })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && themeOverlay && !themeOverlay.hidden) closeTheme() })
   document.getElementById('motionToggle')?.addEventListener('click', () => {
     const off = document.documentElement.getAttribute('data-motion') === 'off'
     applyMotion(!off)
@@ -373,8 +410,9 @@ async function init() {
         const imported = await importBackup()
         if (imported) {
           const norm = normalizeState(imported)
-          state.version = norm.version; state.schedule = norm.schedule; state.done = norm.done; state.notes = norm.notes; state.labels = norm.labels
+          state.version = norm.version; state.schedule = norm.schedule; state.done = norm.done; state.notes = norm.notes; state.labels = norm.labels; state.logs = norm.logs
           editing = false
+          await saveState(state)
           renderAll()
           alert('Backup berhasil diimpor.')
         }
@@ -394,7 +432,7 @@ async function init() {
         const s = JSON.parse(String(r.result))
         if (!s.schedule || !s.done) throw 0
         const norm = normalizeState(s)
-        state.version = norm.version; state.schedule = norm.schedule; state.done = norm.done; state.notes = norm.notes; state.labels = norm.labels
+        state.version = norm.version; state.schedule = norm.schedule; state.done = norm.done; state.notes = norm.notes; state.labels = norm.labels; state.logs = norm.logs
         void saveState(state)
         renderAll()
         alert('Backup berhasil diimpor.')

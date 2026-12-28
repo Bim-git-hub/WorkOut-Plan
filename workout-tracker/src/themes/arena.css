@@ -1,0 +1,134 @@
+/* Arena — tema TAMBAHAN "really different / modern workout" (CSS-only).
+ * Tidak mengubah paper / ink / blueprint / ledger.
+ * Tidak mengubah HTML / fungsi kode.
+ * Palette + type + layout + shape + spacing + motion restraint.
+ */
+
+[data-theme="arena"] {
+  /* ---- modern workout palette (not recolor-only; new identity) ---- */
+  --bg: #0F1411;        /* deep arena floor */
+  --paper: #171E1A;     /* raised surface */
+  --fg: #F2F4EF;        /* chalk text */
+  --muted: #9AA69C;     /* secondary */
+  --rule: rgba(242, 244, 239, .14);
+  --tint: rgba(200, 255, 0, .10); /* energy wash */
+  --accent: #C8FF00;    /* electric workout accent */
+  --on-fg: #0F1411;
+  --on-accent: #0F1411;
+
+  /* ---- type: offline system stacks; modern sans-first ---- */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* surfaces readable on dark */
+  color-scheme: dark;
+}
+
+/* ---- layout/spacing/type restraints (structure only; no function) ---- */
+[data-theme="arena"] .wrap { max-width: 1100px; padding: 26px 30px 44px; }
+
+/* masthead: bigger modern title, quieter chrome, no extra decoration */
+[data-theme="arena"] .topbar { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+[data-theme="arena"] .brand { letter-spacing: .14em; text-transform: uppercase; }
+[data-theme="arena"] .tabs button { color: var(--muted); }
+[data-theme="arena"] .tabs button:hover,
+[data-theme="arena"] .tabs button.active { color: var(--fg); }
+[data-theme="arena"] .tab-indicator { background: var(--accent); height: 3px; }
+[data-theme="arena"] .lnk { color: var(--muted); }
+[data-theme="arena"] .lnk:hover { color: var(--accent); }
+
+[data-theme="arena"] .mast h1 { font-family: var(--sans); font-weight: 800; letter-spacing: -.04em; }
+[data-theme="arena"] .mast { padding: 24px 0 18px; }
+
+/* surfaces: rounded + flat + hairline, NO soft grey identical-card kit */
+[data-theme="arena"] .modal,
+[data-theme="arena"] .erow,
+[data-theme="arena"] .schedule-day,
+[data-theme="arena"] .day {
+  border-radius: 12px;
+  border-color: var(--rule);
+}
+[data-theme="arena"] .modal { border: 1px solid var(--rule); background: var(--paper); box-shadow: none; padding: 24px 26px 28px; }
+[data-theme="arena"] .erow { border: 1px solid var(--rule); background: var(--paper); padding: 12px 14px; }
+[data-theme="arena"] .day { border: 1px solid var(--rule); background: var(--paper); }
+[data-theme="arena"] .calendar { gap: 6px; }
+
+/* list of gerakan: clearer rows + left accent rail */
+[data-theme="arena"] .ex { padding-left: 14px; border-left: 2px solid var(--accent); }
+[data-theme="arena"] .ex li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+[data-theme="arena"] .ex li:last-child { border-bottom: none; }
+[data-theme="arena"] .ex-head { gap: 12px; }
+[data-theme="arena"] .ex .t { font-weight: 700; }
+[data-theme="arena"] .ex .d { color: var(--muted); }
+[data-theme="arena"] .ex .no { color: var(--accent); width: 24px; }
+[data-theme="arena"] .schedule-exercise { border-bottom: 1px solid var(--rule); padding: 10px 0; }
+
+/* quieter chrome/labels inside arena (restyle only; no new labels) */
+[data-theme="arena"] .topbar { letter-spacing: .08em; }
+[data-theme="arena"] .cap,
+[data-theme="arena"] .hint { font-family: var(--sans); letter-spacing: .02em; text-transform: none; }
+
+/* actions: modern radius + clear hierarchy; sentence case (not injected ALL-CAPS new labels) */
+[data-theme="arena"] .cta,
+[data-theme="arena"] .tbtn {
+  border-radius: 10px;
+  font-family: var(--sans);
+  letter-spacing: .01em;
+  text-transform: none;
+}
+[data-theme="arena"] .cta { padding: 15px; border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
+[data-theme="arena"] .cta:hover { background: var(--fg); border-color: var(--fg); color: var(--on-fg); }
+[data-theme="arena"] .cta.on { background: transparent; color: var(--fg); border-color: var(--rule); }
+[data-theme="arena"] .tbtn { border-color: var(--rule); background: transparent; color: var(--fg); }
+[data-theme="arena"] .tbtn:hover { background: var(--fg); color: var(--on-fg); border-color: var(--fg); }
+[data-theme="arena"] .tbtn.fill { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* inputs */
+[data-theme="arena"] .einput,
+[data-theme="arena"] .field-input,
+[data-theme="arena"] #notebody textarea {
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  background-image: none;
+  color: var(--fg);
+  padding: 9px 11px;
+}
+[data-theme="arena"] .einput:focus,
+[data-theme="arena"] .field-input:focus,
+[data-theme="arena"] #notebody textarea:focus { border-color: var(--accent); }
+[data-theme="arena"] ::placeholder { color: var(--muted); opacity: .75; }
+
+/* selection / focus */
+[data-theme="arena"] ::selection { background: var(--accent); color: var(--on-accent); }
+[data-theme="arena"] button:focus-visible,
+[data-theme="arena"] input:focus-visible,
+[data-theme="arena"] textarea:focus-visible,
+[data-theme="arena"] select:focus-visible,
+[data-theme="arena"] .day:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* popup tema */
+[data-theme="arena"] .modal-overlay { background: rgba(8, 10, 9, .62); }
+[data-theme="arena"] .modal-close:hover { color: var(--accent); }
+[data-theme="arena"] .theme-opt { border-radius: 10px; border-color: var(--rule); background: var(--paper); }
+[data-theme="arena"] .theme-opt:hover { border-color: var(--accent); }
+[data-theme="arena"] .theme-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+
+/* reduced motion respected (no NEW motion added) */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="arena"] *,
+  [data-theme="arena"] *::before,
+  [data-theme="arena"] *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  [data-theme="arena"] .wrap { padding: 20px 16px 34px; }
+  [data-theme="arena"] .ex { padding-left: 10px; }
+  [data-theme="arena"] .mast h1 { font-size: clamp(30px, 9vw, 44px); white-space: normal; }
+}

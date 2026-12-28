@@ -1,0 +1,96 @@
+/* Ledger — tema TAMBAHAN, "really different" (CSS-only).
+ * Bukan recolor: beda tipografi, struktur, spacing, shape.
+ * Tidak mengubah paper / ink / blueprint; hanya [data-theme="ledger"].
+ * Tidak mengubah fungsi kode.
+ */
+
+[data-theme="ledger"] {
+  /* ---- palette: soft ledger paper + deep bookkeeping green ---- */
+  --bg: #EEF1EF;
+  --paper: #FBFBF8;
+  --fg: #182420;
+  --muted: #5E6A64;
+  --rule: rgba(24, 36, 32, .18);
+  --tint: rgba(47, 93, 80, .08);
+  --accent: #2F5D50;
+  --on-fg: #FBFBF8;
+  --on-accent: #FBFBF8;
+
+  /* ---- type: offline; serif headings + sans body + mono data (kept) ---- */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* serif body slightly longer line-height + measure (Elements-of-Typographic-Style), line <80ch */
+  line-height: 1.55;
+}
+
+/* ---- typography difference ---- */
+[data-theme="ledger"] h1,
+[data-theme="ledger"] h2,
+[data-theme="ledger"] h3,
+[data-theme="ledger"] .t,
+[data-theme="ledger"] .schedule-title,
+[data-theme="ledger"] .cap,
+[data-theme="ledger"] .mast h1,
+[data-theme="ledger"] .bigdate b { font-family: var(--serif); letter-spacing: .01em; }
+
+[data-theme="ledger"] .cap { font-style: italic; }
+
+/* ---- layout / shape difference (structure styling only; no function) ---- */
+[data-theme="ledger"] .wrap { max-width: 1040px; padding: 26px 30px 44px; }
+
+/* list: clearer left rail + entry separation instead of plain rows */
+[data-theme="ledger"] .ex { border-left: 2px solid var(--rule); padding-left: 14px; }
+[data-theme="ledger"] .ex li { padding: 13px 0; border-bottom: 1px solid var(--rule); }
+[data-theme="ledger"] .ex li:last-child { border-bottom: none; }
+[data-theme="ledger"] .ex-head { align-items: center; gap: 12px; }
+[data-theme="ledger"] .ex .no { width: 26px; }
+
+/* notepad / dialog as a ledger card */
+[data-theme="ledger"] .modal {
+  border: 1.5px solid var(--fg);
+  border-radius: 10px;
+  box-shadow: 8px 8px 0 rgba(24, 36, 32, .10);
+  padding: 26px 28px 30px;
+  max-width: min(640px, 100%);
+}
+
+/* schedule editor as bordered entries */
+[data-theme="ledger"] .erow { border: 1.5px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 12px 14px; }
+[data-theme="ledger"] .erow-line { gap: 10px; }
+[data-theme="ledger"] .einput { border-bottom: 1.5px solid var(--rule); padding: 8px 2px; }
+[data-theme="ledger"] .field-input { border: 1.5px solid var(--rule); border-radius: 8px; padding: 9px 11px; }
+
+/* actions: serif + softer radius */
+[data-theme="ledger"] .tbtn,
+[data-theme="ledger"] .cta { border-radius: 8px; font-family: var(--serif); }
+[data-theme="ledger"] .cta { padding-top: 13px; padding-bottom: 13px; letter-spacing: .01em; }
+[data-theme="ledger"] .lnk { color: var(--accent); }
+
+/* calendar cells rounder + clearer today/selesai */
+[data-theme="ledger"] .day { border-radius: 9px; }
+[data-theme="ledger"] .calendar { gap: 6px; }
+
+/* popup tema entries match */
+[data-theme="ledger"] .theme-opt { border-radius: 9px; }
+
+/* ---- a11y retained ---- */
+[data-theme="ledger"] button:focus-visible,
+[data-theme="ledger"] input:focus-visible,
+[data-theme="ledger"] textarea:focus-visible,
+[data-theme="ledger"] select:focus-visible,
+[data-theme="ledger"] .day:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-theme="ledger"] ::selection { background: var(--accent); color: var(--on-accent); }
+
+/* no added motion; original reduced-motion handling untouched */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="ledger"] *,
+  [data-theme="ledger"] *::before,
+  [data-theme="ledger"] *::after { scroll-behavior: auto !important; }
+}
+
+@media (max-width: 480px) {
+  [data-theme="ledger"] .wrap { padding: 20px 16px 34px; }
+  [data-theme="ledger"] .ex { padding-left: 10px; }
+}

@@ -1,7 +1,7 @@
 import { DAYS_ID, MONTHS_ID } from '../lib/constants'
 import { parse, pad, fmt } from '../lib/dates'
 import { esc } from '../lib/utils'
-import type { WorkoutState, Exercise } from '../lib/types'
+import { genId, TYPE_LABEL, EXERCISE_TYPES, CATEGORY_LABEL, EXERCISE_CATEGORIES, type WorkoutState, type Exercise, type ExerciseType, type ExerciseCategory } from '../lib/types'
 
 function reducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -19,6 +19,12 @@ export interface NotepadCtx {
   renderNote: (opts?: { enter?: boolean }) => void
   reloadState: () => Promise<void>
 }
+
+const TYPE_OPTIONS = (sel: ExerciseType): string =>
+  EXERCISE_TYPES.map((t) => `<option value="${t}"${t === sel ? ' selected' : ''}>${TYPE_LABEL[t]}</option>`).join('')
+
+const CATEGORY_OPTIONS = (sel: ExerciseCategory): string =>
+  EXERCISE_CATEGORIES.map((c) => `<option value="${c}"${c === sel ? ' selected' : ''}>${CATEGORY_LABEL[c]}</option>`).join('')
 
 export function renderNote(ctx: NotepadCtx, opts?: { enter?: boolean }): void {
   const enter = !!opts?.enter
@@ -39,10 +45,16 @@ export function renderNote(ctx: NotepadCtx, opts?: { enter?: boolean }): void {
         <span class="field-label">Judul sesi</span>
         <input class="field-input" id="labelInput" type="text" value="${esc(label)}" placeholder="Contoh: Upper Body, Lower Body, Cardio">
       </div>
-      <div id="editRows">${list.map((e, i) => `<div class="erow">
-        <input class="einput" type="text" value="${esc(e.n)}" placeholder="Nama latihan">
-        <input class="einput" type="text" value="${esc(e.d)}" placeholder="3 x 12">
-        <button class="x" data-del="${i}" title="Hapus">×</button></div>`).join('')}</div>
+      <div id="editRows">${list.map((e, i) => `<div class="erow" data-id="${esc(e.id)}">
+        <div class="erow-line">
+          <input class="einput" type="text" value="${esc(e.n)}" placeholder="Nama latihan">
+          <input class="einput" type="text" value="${esc(e.d)}" placeholder="3 x 12">
+          <button class="x" data-del="${i}" title="Hapus">×</button>
+        </div>
+        <div class="erow-line erow-opts">
+          <select class="einput eselect jen-sel" aria-label="Jenis latihan">${TYPE_OPTIONS(e.jenis)}</select>
+          <select class="einput eselect kat-sel" aria-label="Kategori latihan">${CATEGORY_OPTIONS(e.kategori)}</select>
+        </div></div>`).join('')}</div>
       <div class="row">
         <button class="tbtn" id="addRow">+ Latihan</button>
         <button class="tbtn fill" id="saveEdit">Simpan</button>
@@ -50,10 +62,18 @@ export function renderNote(ctx: NotepadCtx, opts?: { enter?: boolean }): void {
       </div>`
     const collect = (): Exercise[] => [...body.querySelectorAll('.erow')].map((r) => {
       const i = r.querySelectorAll('input')
-      return { n: i[0].value.trim(), d: i[1].value.trim() }
+      const jen = r.querySelector<HTMLSelectElement>('.jen-sel')
+      const kat = r.querySelector<HTMLSelectElement>('.kat-sel')
+      return {
+        n: i[0].value.trim(),
+        d: i[1].value.trim(),
+        id: (r as HTMLElement).dataset.id || genId(),
+        jenis: (jen?.value as ExerciseType) || 'beban',
+        kategori: (kat?.value as ExerciseCategory) || 'gym'
+      }
     })
     body.querySelector('#addRow')!.addEventListener('click', () => {
-      state.schedule[key] = collect().concat([{ n: '', d: '' }])
+      state.schedule[key] = collect().concat([{ n: '', d: '', id: genId(), jenis: 'beban', kategori: 'gym' }])
       ctx.renderNote()
     })
     body.querySelectorAll<HTMLElement>('[data-del]').forEach((b) => {
@@ -81,6 +101,7 @@ export function renderNote(ctx: NotepadCtx, opts?: { enter?: boolean }): void {
     return
   }
 
+  // popup hanya menampilkan detail gerakan yang dilakukan; tanpa kg/set/rekor
   body.innerHTML = `<div class="top"><span>${isToday ? 'Hari ini' : 'Terpilih'}</span><span class="${isDone ? 'ok' : ''}">${isDone ? '[ Selesai ]' : '[ Belum ]'}</span></div>
     <div class="bigdate"><b>${date.getDate()}</b><div><em>${DAYS_ID[wd]}</em><span>${MONTHS_ID[date.getMonth()]} ${date.getFullYear()}</span></div></div>
     ${label ? `<div class="schedule-title" style="margin-top:12px">${esc(label)}</div>` : ''}
@@ -89,7 +110,8 @@ export function renderNote(ctx: NotepadCtx, opts?: { enter?: boolean }): void {
       const liCls = anim ? ' class="row-enter"' : ''
       const liStyle = anim ? ` style="--row-delay:${i * 45}ms"` : ''
       const leadCls = anim ? ' class="lead lead-draw"' : ' class="lead"'
-      return `<li${liCls}${liStyle}><span class="no">${pad(i + 1)}</span><span class="t">${esc(e.n)}</span><span${leadCls}></span><span class="d">${esc(e.d)}</span></li>`
+      return `<li data-ei="${i}" data-id="${esc(e.id)}"${liCls}${liStyle}>
+        <div class="ex-head"><span class="no">${pad(i + 1)}</span><span class="t">${esc(e.n)}</span><span${leadCls}></span><span class="d">${esc(e.d)}</span></div></li>`
     }).join('')}</ul>` : `<div class="restmsg">Hari istirahat.</div>`}
     <button class="cta ${isDone ? 'on' : ''}" id="toggleDone">${isDone ? 'Selesai — klik untuk batalkan' : 'Tandai selesai'}</button>
     <span class="cap">Catatan</span>

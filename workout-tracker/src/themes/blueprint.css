@@ -1,0 +1,50 @@
+/* Blueprint — tema TAMBAHAN (CSS-only).
+ * Tidak mengubah tema paper/ink; hanya [data-theme="blueprint"].
+ */
+
+[data-theme="blueprint"] {
+  /* schematic blueprint + safety orange */
+  --bg: #E6EEF4;
+  --paper: #F2F7FA;
+  --fg: #12314C;
+  --muted: #567089;
+  --rule: rgba(18, 49, 76, .20);
+  --tint: rgba(18, 49, 76, .06);
+  --accent: #E8720C;
+  --on-fg: #F2F7FA;
+  --on-accent: #1A0E03;
+
+  /* type: offline system stacks, no webfont */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* visible keyboard focus on blueprint (matches global) */
+[data-theme="blueprint"] button:focus-visible,
+[data-theme="blueprint"] input:focus-visible,
+[data-theme="blueprint"] textarea:focus-visible,
+[data-theme="blueprint"] select:focus-visible,
+[data-theme="blueprint"] .day:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+[data-theme="blueprint"] ::selection { background: var(--accent); color: var(--on-accent); }
+
+/* styling popup tema (struktur ditambah via index.html; tidak mengubah fungsi) */
+.theme-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.theme-opt {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 12px 14px; border: 1.5px solid var(--rule); border-radius: 8px;
+  background: var(--paper); color: var(--fg); cursor: pointer; text-align: left;
+  font: 14px var(--sans);
+}
+.theme-opt:hover { border-color: var(--accent); }
+.theme-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+.theme-opt .swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--rule); flex: none; }
+.theme-opt .swatch-paper { background: #F6F3EC; }
+.theme-opt .swatch-ink { background: #1B1A17; }
+.theme-opt .swatch-blueprint { background: #F2F7FA; }
+.theme-opt .swatch-blueprint::after { content: ""; display: block; width: 10px; height: 10px; margin: 6px; background: #E8720C; border-radius: 50%; }
+.theme-opt .swatch-ledger { background: #FBFBF8; }
+.theme-opt .swatch-ledger::after { content: ""; display: block; width: 10px; height: 10px; margin: 6px; background: #2F5D50; border-radius: 50%; }
+.theme-opt .swatch-arena { background: #171E1A; }
+.theme-opt .swatch-arena::after { content: ""; display: block; width: 10px; height: 10px; margin: 6px; background: #C8FF00; border-radius: 50%; }

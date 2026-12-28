@@ -25,7 +25,7 @@ describe('migrate', () => {
     }
     const res = readLegacyLocalStorage(mockStorage({ [STORAGE_KEY]: JSON.stringify(legacy) }))
     expect(res).not.toBeNull()
-    expect(res!.version).toBe(1)
+    expect(res!.version).toBe(2)
     expect(res!.done['2026-11-23']).toBe(true)
     expect(res!.notes['2026-11-23']).toBe('ok')
     expect(res!.schedule['1'][0].n).toBe('Push-up')

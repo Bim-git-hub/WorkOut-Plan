@@ -15,6 +15,7 @@
         <button data-view="calendar">Kalender</button>
         <button data-view="schedule">Jadwal</button>
         <button data-view="history">Riwayat</button>
+        <button data-view="progress">Progres</button>
         <button data-view="settings">Pengaturan</button>
         <span class="tab-indicator" aria-hidden="true"></span>
       </nav>
@@ -203,6 +204,24 @@
       <div id="historyList"></div>
     </section>
 
+    <!-- PROGRES -->
+    <section class="view" id="view-progress">
+      <div class="mast">
+        <div class="mast-main">
+          <h1>Progres</h1>
+          <div class="mast-visual" aria-hidden="true">
+            <svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMax meet">
+              <path class="mv-line" d="M8 108 H592"/>
+              <path class="mv-accent draw" pathLength="1" d="M40 90 L120 78 L200 82 L280 60 L360 66 L440 44 L520 50"/>
+              <circle class="mv-dot" cx="520" cy="50" r="4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="side"><span class="year">Per latihan</span></div>
+      </div>
+      <div id="progressRoot"></div>
+    </section>
+
     <!-- SETTINGS -->
     <section class="view" id="view-settings">
       <div class="mast">
@@ -248,7 +267,7 @@
           <div class="pane-head"><h2>Tentang Aplikasi</h2></div>
           <dl class="about">
             <div><dt>Nama</dt><dd>Workout Log</dd></div>
-            <div><dt>Versi</dt><dd>1.2.0</dd></div>
+            <div><dt>Versi</dt><dd>1.3.0</dd></div>
             <div><dt>Mode</dt><dd>Offline / Lokal</dd></div>
             <div><dt>Penyimpanan</dt><dd>File JSON (userData)</dd></div>
           </dl>
@@ -266,6 +285,14 @@
     <div class="modal" role="dialog" aria-modal="true" aria-label="Detail hari">
       <button class="modal-close" id="dayModalClose" aria-label="Tutup">×</button>
       <div id="notebody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="themeOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Pilih tema">
+      <button class="modal-close" id="themeClose" aria-label="Tutup">x</button>
+      <div class="top"><span>Tema</span></div>
+      <div class="theme-list" id="themeList" role="group" aria-label="Daftar tema"></div>
     </div>
   </div>
 

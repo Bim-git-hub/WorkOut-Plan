@@ -70,6 +70,10 @@
 | :---: | :---: |
 | <img src="workout-tracker/docs/screenshots/history.png" alt="Riwayat workout" width="100%"> | <img src="workout-tracker/docs/screenshots/settings.png" alt="Pengaturan aplikasi" width="100%"> |
 
+| Progres |
+| :---: |
+| <img src="workout-tracker/docs/screenshots/progress.png" alt="Halaman Progres per latihan" width="100%"> |
+
 </details>
 
 </details>
@@ -128,7 +132,7 @@ Atur template latihan Senin–Minggu. Tambah latihan, set/reps, dan judul sesi s
 <td width="50%" valign="top">
 
 ### 📝 Lembar Harian
-Popup harian untuk cek daftar latihan, menandai sesi selesai, menulis catatan beban/progres, dan mengedit jadwal hari tersebut.
+Popup harian untuk cek daftar latihan, menandai sesi selesai, menulis catatan, dan mengedit jadwal hari tersebut. Tiap latihan punya baris **set** (beban, repetisi/durasi) dengan simpan otomatis, **angka sesi terakhir terisi otomatis**, "Terakhir kali", dan penanda **Rekor baru**. Catatan set tidak wajib; "Tandai selesai" tetap manual. Jenis latihan **beban / berat badan / durasi** + kategori **GYM / Calisthenic** (kalistenik tidak pakai kolom kg) bisa diatur saat edit jadwal.
 
 </td>
 </tr>
@@ -139,6 +143,14 @@ Popup harian untuk cek daftar latihan, menandai sesi selesai, menulis catatan be
 Lihat workout yang sudah selesai per bulan, lengkap dengan detail sesi dan catatan.
 
 </td>
+<td width="50%" valign="top">
+
+### 📈 Progres
+Tab baru **Progres**: pilih satu latihan, grafik **SVG** beban terberat per sesi / volume / estimasi 1RM (Epley, reps 1–12), rentang 1 bulan/3 bulan/semua, rekor pribadi + tanggal, jumlah sesi, tabel data & keyboard. Beban kg, jenis latihan **beban / berat badan / durasi**, kategori **GYM / Calisthenic** (kalistenik tanpa kolom kg).
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🎨 Tema Kertas & Tinta
@@ -152,15 +164,15 @@ Dua tema editorial: **Kertas** (terang) dan **Tinta** (gelap). Ganti tema langsu
 
 <div align="center">
 
-[![Download Setup](https://img.shields.io/badge/Download-Installer_.exe-E4411B?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bim-git-hub/WorkOut-Plan/releases/latest/download/Workout-Log-Setup-1.2.0.exe)
-[![Download Portable](https://img.shields.io/badge/Download-Portable_.exe-161512?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bim-git-hub/WorkOut-Plan/releases/latest/download/Workout-Log-1.2.0-portable.exe)
+[![Download Setup](https://img.shields.io/badge/Download-Installer_.exe-E4411B?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bim-git-hub/WorkOut-Plan/releases/latest/download/Workout-Log-Setup-1.3.0.exe)
+[![Download Portable](https://img.shields.io/badge/Download-Portable_.exe-161512?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bim-git-hub/WorkOut-Plan/releases/latest/download/Workout-Log-1.3.0-portable.exe)
 
 </div>
 
 | Berkas | Cocok untuk | Catatan |
 | --- | --- | --- |
-| `Workout-Log-Setup-1.2.0.exe` | Instalasi normal | Pilih folder instalasi, buat shortcut desktop/start menu |
-| `Workout-Log-1.2.0-portable.exe` | Pakai langsung | Tanpa instalasi, cocok dibawa di folder/drive |
+| `Workout-Log-Setup-1.3.0.exe` | Instalasi normal | Pilih folder instalasi, buat shortcut desktop/start menu |
+| `Workout-Log-1.3.0-portable.exe` | Pakai langsung | Tanpa instalasi, cocok dibawa di folder/drive |
 
 > [!NOTE]
 > Aplikasi belum ditandatangani digital. Jika Windows SmartScreen muncul, pilih **More info** lalu **Run anyway**.
@@ -207,7 +219,7 @@ Dua tema editorial: **Kertas** (terang) dan **Tinta** (gelap). Ganti tema langsu
 
 - **Aman ditulis** — penyimpanan atomik dengan cadangan `data.bak.json`.
 - **Backup manual** — ekspor/impor JSON dari menu Pengaturan.
-- **Kompatibel** — format backup tetap kompatibel dengan prototipe `workout-tracker.html`.
+- **Backup** — format data **versi 2** (`logs` catatan set + `id`/`jenis` latihan). Impor backup **versi 1** tetap bisa; migrasi otomatis. Prototipe `workout-tracker.html` mengabaikan `logs`/`version`/field tambahan tanpa error, tapi **tidak** membaca catatan set; kompatibilitas dua arah penuh tidak dijanjikan.
 
 ```mermaid
 flowchart LR
@@ -257,7 +269,7 @@ Aplikasi belum ditandatangani digital (code signing). Pilih **More info** lalu *
 <summary><b>Saya sudah punya catatan dari prototipe <code>workout-tracker.html</code>. Bisa dipakai?</b></summary>
 <br>
 
-Bisa. Ekspor backup dari prototipe, lalu impor di aplikasi desktop lewat menu **Pengaturan**. Formatnya kompatibel.
+Bisa. Ekspor backup dari prototipe (versi 1), lalu impor di aplikasi desktop lewat menu **Pengaturan**. Migrasi ke format versi 2 otomatis; latihan diberi `id`, `logs` kosong.
 
 </details>
 

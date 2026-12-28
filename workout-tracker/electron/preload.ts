@@ -1,12 +1,17 @@
 import { contextBridge, ipcRenderer } from 'electron'
 
-type Exercise = { n: string; d: string }
+type ExerciseType = 'beban' | 'berat-badan' | 'durasi'
+type ExerciseCategory = 'calisthenic' | 'gym'
+type Exercise = { n: string; d: string; id: string; jenis: ExerciseType; kategori: ExerciseCategory }
+type SetEntry = { beban?: number; repetisi?: number; durasi?: number; selesai: boolean }
+type ExerciseLog = { nama: string; jenis: ExerciseType; kategori?: ExerciseCategory; set: SetEntry[] }
 type WorkoutState = {
-  version: 1
+  version: 2
   schedule: Record<string, Exercise[]>
   done: Record<string, boolean>
   notes: Record<string, string>
   labels?: Record<string, string>
+  logs?: Record<string, Record<string, ExerciseLog>>
 }
 
 const api = {
@@ -17,5 +22,3 @@ const api = {
 }
 
 contextBridge.exposeInMainWorld('api', api)
-
-export type { WorkoutState, Exercise }

@@ -1,6 +1,12 @@
 import { DAYS_ID } from '../lib/constants'
 import { esc } from '../lib/utils'
-import type { WorkoutState, Exercise } from '../lib/types'
+import { genId, TYPE_LABEL, EXERCISE_TYPES, CATEGORY_LABEL, EXERCISE_CATEGORIES, type WorkoutState, type Exercise, type ExerciseType, type ExerciseCategory } from '../lib/types'
+
+const TYPE_OPTIONS = (sel: ExerciseType): string =>
+  EXERCISE_TYPES.map((t) => `<option value="${t}"${t === sel ? ' selected' : ''}>${TYPE_LABEL[t]}</option>`).join('')
+
+const CATEGORY_OPTIONS = (sel: ExerciseCategory): string =>
+  EXERCISE_CATEGORIES.map((c) => `<option value="${c}"${c === sel ? ' selected' : ''}>${CATEGORY_LABEL[c]}</option>`).join('')
 
 let editingDay: number | null = null
 
@@ -36,10 +42,16 @@ export function renderSchedule(state: WorkoutState, persist: () => Promise<void>
             <input class="field-input" id="label-${wd}" type="text" value="${esc(label)}" placeholder="Contoh: Upper Body, Lower Body, Cardio">
           </div>
           <div class="field-label" style="margin:10px 0 8px">Daftar latihan</div>
-          ${list.map((e, i) => `<div class="erow">
-            <input class="einput" type="text" value="${esc(e.n)}" placeholder="Nama latihan">
-            <input class="einput" type="text" value="${esc(e.d)}" placeholder="3 x 12">
-            <button class="x" data-del="${i}" title="Hapus">×</button>
+          ${list.map((e, i) => `<div class="erow" data-id="${esc(e.id)}">
+            <div class="erow-line">
+              <input class="einput" type="text" value="${esc(e.n)}" placeholder="Nama latihan">
+              <input class="einput" type="text" value="${esc(e.d)}" placeholder="3 x 12">
+              <button class="x" data-del="${i}" title="Hapus">×</button>
+            </div>
+            <div class="erow-line erow-opts">
+              <select class="einput eselect jen-sel" aria-label="Jenis latihan">${TYPE_OPTIONS(e.jenis)}</select>
+              <select class="einput eselect kat-sel" aria-label="Kategori latihan">${CATEGORY_OPTIONS(e.kategori)}</select>
+            </div>
           </div>`).join('')}
         </div>
         <div class="row">
@@ -60,7 +72,7 @@ export function renderSchedule(state: WorkoutState, persist: () => Promise<void>
       </div>
       <div class="schedule-exercises">
         ${list.length
-          ? list.map((e) => `<div class="schedule-exercise"><span>${esc(e.n)}</span><i>${esc(e.d)}</i></div>`).join('')
+          ? list.map((e) => `<div class="schedule-exercise"><span>${esc(e.n)}</span><i>${esc(e.d)} · ${TYPE_LABEL[e.jenis]} · ${CATEGORY_LABEL[e.kategori]}</i></div>`).join('')
           : `<div class="empty-state" style="padding:12px">Hari istirahat</div>`}
       </div>
       <div class="row"><button class="tbtn" data-action="edit" data-day="${wd}">Edit jadwal</button></div>
@@ -72,7 +84,15 @@ export function renderSchedule(state: WorkoutState, persist: () => Promise<void>
     if (!container) return []
     return [...container.querySelectorAll('.erow')].map((r) => {
       const inputs = r.querySelectorAll('input')
-      return { n: inputs[0].value.trim(), d: inputs[1].value.trim() }
+      const jen = r.querySelector<HTMLSelectElement>('.jen-sel')
+      const kat = r.querySelector<HTMLSelectElement>('.kat-sel')
+      return {
+        n: inputs[0].value.trim(),
+        d: inputs[1].value.trim(),
+        id: (r as HTMLElement).dataset.id || genId(),
+        jenis: (jen?.value as ExerciseType) || 'beban',
+        kategori: (kat?.value as ExerciseCategory) || 'gym'
+      }
     })
   }
 
@@ -82,7 +102,7 @@ export function renderSchedule(state: WorkoutState, persist: () => Promise<void>
   grid.querySelectorAll<HTMLElement>('[data-action="add"]').forEach((btn) => {
     btn.onclick = () => {
       const wd = Number(btn.dataset.day)
-      state.schedule[String(wd)] = collect(wd).concat([{ n: '', d: '' }])
+      state.schedule[String(wd)] = collect(wd).concat([{ n: '', d: '', id: genId(), jenis: 'beban', kategori: 'gym' }])
       renderSchedule(state, persist, renderAll, reloadState)
     }
   })
